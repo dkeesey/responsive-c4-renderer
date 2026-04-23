@@ -1,0 +1,351 @@
+---
+const diagrams = [
+  { file: 'SystemContext', title: 'System Context (L1)', desc: 'Who uses what, and what talks to what' },
+  { file: 'PrometheusContainers', title: 'Prometheus Containers (L2)', desc: 'Inside Prometheus — Chat + Artifact architecture' },
+  { file: 'PrettifyContainers', title: 'Prettify Containers (L2)', desc: 'Inside Prettify — PLG utility architecture' },
+  { file: 'CoachComponents', title: 'Coach Engine Components (L3)', desc: 'State machine + LLM governance internals' },
+  { file: 'ExportComponents', title: 'Export Engine Components (L3)', desc: 'Export pipeline with provenance gate' },
+];
+
+const widths = [1200, 800, 480, 320];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>responsive-c4-renderer — Demo</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #f0f0f0;
+        color: #333;
+        padding: 2rem;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .subtitle {
+        color: #666;
+        margin-bottom: 2rem;
+        font-size: 0.9rem;
+      }
+
+      .mode-toggle {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .mode-toggle button {
+        padding: 0.5rem 1rem;
+        border: 2px solid #1168BD;
+        background: white;
+        color: #1168BD;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+
+      .mode-toggle button.active {
+        background: #1168BD;
+        color: white;
+      }
+
+      /* Comparison mode: fixed-width panels side by side */
+      .comparison-grid {
+        display: none;
+      }
+
+      .comparison-grid.active {
+        display: block;
+      }
+
+      .diagram-section {
+        margin-bottom: 3rem;
+      }
+
+      .diagram-section h2 {
+        font-size: 1.1rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .diagram-section .desc {
+        color: #666;
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .width-panels {
+        display: flex;
+        gap: 1.5rem;
+        overflow-x: auto;
+        padding-bottom: 1rem;
+      }
+
+      .width-panel {
+        flex-shrink: 0;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        overflow: hidden;
+      }
+
+      .width-panel .panel-header {
+        padding: 0.5rem 0.75rem;
+        background: #e8e8e8;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #555;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .width-panel .panel-body {
+        padding: 0.5rem;
+      }
+
+      .width-panel img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* Responsive mode: single diagram, resize your browser */
+      .responsive-view {
+        display: none;
+      }
+
+      .responsive-view.active {
+        display: block;
+      }
+
+      .responsive-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        margin-bottom: 2rem;
+        overflow: hidden;
+      }
+
+      .responsive-card .card-header {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid #eee;
+      }
+
+      .responsive-card .card-header h2 {
+        font-size: 1rem;
+        margin-bottom: 0.15rem;
+      }
+
+      .responsive-card .card-header p {
+        font-size: 0.8rem;
+        color: #666;
+      }
+
+      .responsive-card .card-body {
+        padding: 1rem;
+      }
+
+      .responsive-card img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .width-indicator {
+        position: fixed;
+        bottom: 1rem;
+        right: 1rem;
+        background: #1168BD;
+        color: white;
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        z-index: 100;
+      }
+
+      /* Resizable mode */
+      .resizable-view {
+        display: none;
+      }
+
+      .resizable-view.active {
+        display: block;
+      }
+
+      .resizable-container {
+        resize: horizontal;
+        overflow: auto;
+        background: white;
+        border: 2px dashed #ccc;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 2rem;
+        min-width: 200px;
+        max-width: 100%;
+        width: 100%;
+        position: relative;
+      }
+
+      .resizable-container::after {
+        content: 'Drag to resize';
+        position: absolute;
+        bottom: 4px;
+        right: 12px;
+        font-size: 0.65rem;
+        color: #aaa;
+        pointer-events: none;
+      }
+
+      .resizable-container img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .resizable-container h3 {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        color: #333;
+      }
+
+      .resize-width-badge {
+        display: inline-block;
+        background: #eef;
+        color: #1168BD;
+        padding: 0.15rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-left: 0.5rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      nav {
+        margin-bottom: 1.5rem;
+      }
+
+      nav select {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.85rem;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>responsive-c4-renderer</h1>
+    <p class="subtitle">Zero-dep responsive C4 diagrams — Prometheus + Prettify Platform</p>
+
+    <div class="mode-toggle">
+      <button id="btn-compare" class="active">Side-by-Side Widths</button>
+      <button id="btn-resize">Drag to Resize</button>
+      <button id="btn-responsive">Full Responsive</button>
+    </div>
+
+    <!-- Mode 1: Side-by-side comparison at fixed widths -->
+    <div id="comparison" class="comparison-grid active">
+      {diagrams.map((d) => (
+        <div class="diagram-section">
+          <h2>{d.title}</h2>
+          <p class="desc">{d.desc}</p>
+          <div class="width-panels">
+            {widths.map((w) => (
+              <div class="width-panel" style={`width: ${w}px;`}>
+                <div class="panel-header">{w}px</div>
+                <div class="panel-body">
+                  <img src={`/diagrams/${d.file}.svg`} alt={d.title} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Mode 2: Resizable containers -->
+    <div id="resizable" class="resizable-view">
+      {diagrams.map((d) => (
+        <div class="resizable-container" data-diagram={d.file}>
+          <h3>{d.title} <span class="resize-width-badge">—</span></h3>
+          <img src={`/diagrams/${d.file}.svg`} alt={d.title} />
+        </div>
+      ))}
+    </div>
+
+    <!-- Mode 3: Full responsive (just resize browser) -->
+    <div id="responsive" class="responsive-view">
+      {diagrams.map((d) => (
+        <div class="responsive-card">
+          <div class="card-header">
+            <h2>{d.title}</h2>
+            <p>{d.desc}</p>
+          </div>
+          <div class="card-body">
+            <img src={`/diagrams/${d.file}.svg`} alt={d.title} />
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="width-indicator" id="width-indicator"></div>
+
+    <script>
+      const buttons = {
+        compare: document.getElementById('btn-compare')!,
+        resize: document.getElementById('btn-resize')!,
+        responsive: document.getElementById('btn-responsive')!,
+      };
+
+      const panels = {
+        compare: document.getElementById('comparison')!,
+        resize: document.getElementById('resizable')!,
+        responsive: document.getElementById('responsive')!,
+      };
+
+      function setMode(mode: string) {
+        Object.values(buttons).forEach(b => b.classList.remove('active'));
+        Object.values(panels).forEach(p => {
+          p.classList.remove('active');
+        });
+
+        (buttons as any)[mode].classList.add('active');
+        (panels as any)[mode].classList.add('active');
+      }
+
+      buttons.compare.addEventListener('click', () => setMode('compare'));
+      buttons.resize.addEventListener('click', () => setMode('resize'));
+      buttons.responsive.addEventListener('click', () => setMode('responsive'));
+
+      // Width indicator
+      const indicator = document.getElementById('width-indicator')!;
+      function updateWidth() {
+        indicator.textContent = `${window.innerWidth}px`;
+      }
+      updateWidth();
+      window.addEventListener('resize', updateWidth);
+
+      // Resizable container width badges
+      const resizables = document.querySelectorAll('.resizable-container');
+      const observer = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          const badge = entry.target.querySelector('.resize-width-badge');
+          if (badge) {
+            badge.textContent = `${Math.round(entry.contentRect.width)}px`;
+          }
+        }
+      });
+      resizables.forEach(el => observer.observe(el));
+    </script>
+  </body>
+</html>

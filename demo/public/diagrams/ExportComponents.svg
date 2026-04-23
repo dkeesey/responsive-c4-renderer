@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+  viewBox="-120 -120 880 720"
+  preserveAspectRatio="xMidYMid meet"
+  role="img"
+  aria-label="C4 Architecture Diagram"
+  style="width: 100%; height: auto; max-width: 100%;">
+  <style>
+    /* Base styles — text stays readable via viewBox scaling */
+    svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .c4-name { font-weight: 600; }
+    .c4-desc { opacity: 0.9; }
+    .c4-tech { opacity: 0.8; font-style: italic; }
+    .c4-rel-label { font-family: inherit; }
+    .c4-element { cursor: default; }
+    .c4-relationship line { transition: stroke-width 0.2s; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0 0, 12 4, 0 8" fill="#707070" class="c4-arrow" />
+    </marker>
+    <marker id="arrowhead-dashed" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0 0, 12 4, 0 8" fill="#707070" class="c4-arrow" />
+    </marker>
+  </defs>
+  <g class="c4-lines"><line x1="140" y1="200" x2="140" y2="280" stroke="#707070" stroke-width="2"  marker-end="url(#arrowhead)" class="c4-rel-line" data-id="44" /></g>
+  <g class="c4-element c4-box" data-id="19">
+    <rect x="0" y="0" width="280" height="200" rx="10" fill="#85BBF0" />
+    <text x="140" y="34" text-anchor="middle" font-size="18" font-weight="600" fill="#000000" class="c4-name">DOCX Generator</text>
+    <text x="140" y="62" text-anchor="middle" font-size="13" fill="#000000" class="c4-desc">Programmatic DOCX creation with</text>
+    <text x="140" y="78" text-anchor="middle" font-size="13" fill="#000000" class="c4-desc">style mapping</text>
+    
+  </g>
+  <g class="c4-element c4-box" data-id="50">
+    <rect x="0" y="280" width="280" height="200" rx="10" fill="#85BBF0" />
+    <text x="140" y="314" text-anchor="middle" font-size="18" font-weight="600" fill="#000000" class="c4-name">Theme Engine</text>
+    <text x="140" y="342" text-anchor="middle" font-size="13" fill="#000000" class="c4-desc">Sharp, Compact, Classic — live</text>
+    <text x="140" y="358" text-anchor="middle" font-size="13" fill="#000000" class="c4-desc">preview</text>
+    
+  </g>
+  <g class="c4-element c4-box" data-id="51">
+    <rect x="360" y="0" width="280" height="200" rx="10" fill="#85BBF0" />
+    <text x="500" y="34" text-anchor="middle" font-size="18" font-weight="600" fill="#000000" class="c4-name">Export Gate</text>
+    <text x="500" y="62" text-anchor="middle" font-size="13" fill="#000000" class="c4-desc">Blocks unreviewed AI content</text>
+    <text x="500" y="78" text-anchor="middle" font-size="13" fill="#000000" class="c4-desc">without explicit acknowledgment</text>
+    
+  </g>
+  <g class="c4-labels"><g class="c4-rel-label-group" data-id="44">
+    <rect x="2.5" y="227.5" width="275" height="25" rx="4" fill="white" class="c4-rel-label-bg" />
+    <text x="140" y="242.5" text-anchor="middle" font-size="12" fill="#333" class="c4-rel-label">Applies selected theme to document</text>
+  </g></g>
+</svg>

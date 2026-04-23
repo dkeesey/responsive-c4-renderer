@@ -1,0 +1,551 @@
+{
+  "id": 1,
+  "name": "Prometheus + Prettify Platform",
+  "description": "AI Resume Coaching with PLG Entry Point",
+  "model": {
+    "people": [
+      {
+        "id": "1",
+        "name": "Job Seeker",
+        "description": "Has career experience, needs a job-targeted resume",
+        "tags": "Element,Person",
+        "relationships": [
+          {
+            "id": "20",
+            "sourceId": "1",
+            "destinationId": "3",
+            "description": "Submits JD + career data, reviews AI-coached resume",
+            "tags": "Relationship"
+          },
+          {
+            "id": "21",
+            "sourceId": "1",
+            "destinationId": "7",
+            "description": "Formats markdown documents (free, no login)",
+            "tags": "Relationship"
+          },
+          {
+            "id": "30",
+            "sourceId": "1",
+            "destinationId": "8",
+            "description": "Interacts via Chat + Artifact split view",
+            "tags": "Relationship"
+          },
+          {
+            "id": "35",
+            "sourceId": "1",
+            "destinationId": "12",
+            "description": "Pastes markdown, selects theme",
+            "tags": "Relationship"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "name": "Recruiter / ATS",
+        "description": "Receives exported resume artifacts",
+        "tags": "Element,Person",
+        "relationships": []
+      }
+    ],
+    "softwareSystems": [
+      {
+        "id": "3",
+        "name": "Prometheus Careers",
+        "description": "AI resume coach — Chat + Artifact UX with state machine governance",
+        "tags": "Element,Software System",
+        "containers": [
+          {
+            "id": "8",
+            "name": "Web Application",
+            "description": "Astro 5 SSG + React 19 interactive islands",
+            "technology": "Cloudflare Pages",
+            "tags": "Element,Container,WebApp",
+            "relationships": [
+              {
+                "id": "31",
+                "sourceId": "8",
+                "destinationId": "9",
+                "description": "Sends user messages + phase context",
+                "tags": "Relationship"
+              },
+              {
+                "id": "32",
+                "sourceId": "8",
+                "destinationId": "10",
+                "description": "Renders AI-drafted resume with provenance markers",
+                "tags": "Relationship"
+              }
+            ]
+          },
+          {
+            "id": "9",
+            "name": "AI Coach Engine",
+            "description": "Multi-phase state machine — bounded LLM goals per phase",
+            "technology": "Cloudflare Worker",
+            "tags": "Element,Container",
+            "components": [
+              {
+                "id": "15",
+                "name": "Phase State Machine",
+                "description": "12-phase flow: JD_TARGETING → ... → APPLICATION_TRACKING. Each phase has explicit exit criteria.",
+                "tags": "Element,Component",
+                "relationships": [
+                  {
+                    "id": "40",
+                    "sourceId": "15",
+                    "destinationId": "17",
+                    "description": "Phase transitions update provenance state",
+                    "tags": "Relationship"
+                  }
+                ]
+              },
+              {
+                "id": "16",
+                "name": "System Prompt Builder",
+                "description": "Injects phase, goal, career context, and fabrication constraints into LLM calls",
+                "tags": "Element,Component",
+                "relationships": [
+                  {
+                    "id": "41",
+                    "sourceId": "16",
+                    "destinationId": "15",
+                    "description": "Reads current phase + exit criteria",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "id": "42",
+                    "sourceId": "16",
+                    "destinationId": "17",
+                    "description": "Injects provenance context into prompts",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "id": "43",
+                    "sourceId": "16",
+                    "destinationId": "18",
+                    "description": "Selects LLM by task complexity",
+                    "tags": "Relationship"
+                  }
+                ]
+              },
+              {
+                "id": "17",
+                "name": "Provenance Tracker",
+                "description": "4-layer model: raw → excavated → AI-translated → user-confirmed",
+                "tags": "Element,Component"
+              },
+              {
+                "id": "18",
+                "name": "LLM Model Router",
+                "description": "Haiku for classification, Sonnet for synthesis, Opus for complex reasoning",
+                "tags": "Element,Component"
+              }
+            ],
+            "relationships": [
+              {
+                "id": "33",
+                "sourceId": "9",
+                "destinationId": "5",
+                "description": "LLM calls scoped by phase + model router",
+                "tags": "Relationship"
+              },
+              {
+                "id": "34",
+                "sourceId": "9",
+                "destinationId": "6",
+                "description": "Reads/writes career data + contribution provenance",
+                "tags": "Relationship"
+              }
+            ]
+          },
+          {
+            "id": "10",
+            "name": "Document Editor",
+            "description": "TipTap rich text with provenance indicators and theme rendering",
+            "technology": "Browser (React)",
+            "tags": "Element,Container,WebApp",
+            "relationships": [
+              {
+                "id": "36",
+                "sourceId": "10",
+                "destinationId": "11",
+                "description": "User triggers export (PDF/DOCX)",
+                "tags": "Relationship"
+              }
+            ]
+          },
+          {
+            "id": "11",
+            "name": "Export Engine",
+            "description": "DOCX generation + PDF rendering + theme system",
+            "technology": "Browser + CF Worker",
+            "tags": "Element,Container",
+            "components": [
+              {
+                "id": "19",
+                "name": "DOCX Generator",
+                "description": "Programmatic DOCX creation with style mapping",
+                "tags": "Element,Component",
+                "relationships": [
+                  {
+                    "id": "44",
+                    "sourceId": "19",
+                    "destinationId": "50",
+                    "description": "Applies selected theme to document",
+                    "tags": "Relationship"
+                  }
+                ]
+              },
+              {
+                "id": "50",
+                "name": "Theme Engine",
+                "description": "Sharp, Compact, Classic — live preview",
+                "tags": "Element,Component"
+              },
+              {
+                "id": "51",
+                "name": "Export Gate",
+                "description": "Blocks unreviewed AI content without explicit acknowledgment",
+                "tags": "Element,Component",
+                "relationships": [
+                  {
+                    "id": "45",
+                    "sourceId": "51",
+                    "destinationId": "17",
+                    "description": "Checks all AI bullets are user-confirmed",
+                    "tags": "Relationship"
+                  }
+                ]
+              }
+            ],
+            "relationships": [
+              {
+                "id": "37",
+                "sourceId": "11",
+                "destinationId": "2",
+                "description": "Delivers formatted resume artifact",
+                "tags": "Relationship"
+              }
+            ]
+          },
+          {
+            "id": "52",
+            "name": "Feature Flag System",
+            "description": "V2_PHASES, ONBOARDING_PHASE, COVER_LETTER — phased rollout",
+            "technology": "wrangler.toml env vars",
+            "tags": "Element,Container"
+          }
+        ],
+        "relationships": [
+          {
+            "id": "22",
+            "sourceId": "3",
+            "destinationId": "2",
+            "description": "Exports job-targeted PDF/DOCX",
+            "tags": "Relationship"
+          },
+          {
+            "id": "23",
+            "sourceId": "3",
+            "destinationId": "5",
+            "description": "Sends phase-scoped prompts, receives coached content",
+            "tags": "Relationship"
+          },
+          {
+            "id": "24",
+            "sourceId": "3",
+            "destinationId": "6",
+            "description": "Persists career profiles, auth",
+            "tags": "Relationship"
+          },
+          {
+            "id": "25",
+            "sourceId": "3",
+            "destinationId": "4",
+            "description": "Deployed on edge (Pages + Workers)",
+            "tags": "Relationship"
+          },
+          {
+            "id": "28",
+            "sourceId": "3",
+            "destinationId": "7",
+            "description": "Shared export engine (copy-on-fix protocol, DECISION-036)",
+            "technology": "Architectural dependency",
+            "tags": "Relationship"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "name": "Cloudflare Edge",
+        "description": "CDN, DNS, DDoS protection",
+        "tags": "Element,Software System,External"
+      },
+      {
+        "id": "5",
+        "name": "LLM Providers",
+        "description": "Anthropic Claude (Haiku/Sonnet/Opus), Google Gemini",
+        "tags": "Element,Software System,External"
+      },
+      {
+        "id": "6",
+        "name": "Supabase",
+        "description": "Auth + PostgreSQL career data store",
+        "tags": "Element,Software System,External"
+      },
+      {
+        "id": "60",
+        "name": "Analytics",
+        "description": "GA4, Microsoft Clarity",
+        "tags": "Element,Software System,External"
+      },
+      {
+        "id": "7",
+        "name": "Prettify AI",
+        "description": "Free markdown → styled document utility (PLG entry point)",
+        "tags": "Element,Software System",
+        "containers": [
+          {
+            "id": "12",
+            "name": "Landing + Editor",
+            "description": "Astro 5 + React + TipTap — zero-login formatting",
+            "technology": "Cloudflare Pages",
+            "tags": "Element,Container,WebApp",
+            "relationships": [
+              {
+                "id": "38",
+                "sourceId": "12",
+                "destinationId": "13",
+                "description": "Triggers DOCX/PDF export",
+                "tags": "Relationship"
+              },
+              {
+                "id": "39",
+                "sourceId": "12",
+                "destinationId": "14",
+                "description": "Analytics events (export_complete, theme)",
+                "tags": "Relationship"
+              }
+            ]
+          },
+          {
+            "id": "13",
+            "name": "Export Engine",
+            "description": "Same DOCX/PDF pipeline as Prometheus (copy-on-fix)",
+            "technology": "Browser",
+            "tags": "Element,Container"
+          },
+          {
+            "id": "14",
+            "name": "Analytics Proxy",
+            "description": "CF Pages Functions proxy — serves GA4/Clarity from same origin (ad-blocker resistant)",
+            "technology": "Cloudflare Pages Functions",
+            "tags": "Element,Container"
+          }
+        ],
+        "relationships": [
+          {
+            "id": "26",
+            "sourceId": "7",
+            "destinationId": "4",
+            "description": "Deployed on edge (Pages)",
+            "tags": "Relationship"
+          },
+          {
+            "id": "27",
+            "sourceId": "7",
+            "destinationId": "60",
+            "description": "Proxied analytics (same-origin)",
+            "tags": "Relationship"
+          }
+        ]
+      }
+    ]
+  },
+  "views": {
+    "systemContextViews": [
+      {
+        "softwareSystemId": "3",
+        "key": "SystemContext",
+        "title": "System Context",
+        "description": "Who uses what, and what talks to what",
+        "elements": [
+          { "id": "1", "x": 0, "y": 0 },
+          { "id": "2", "x": 0, "y": 0 },
+          { "id": "3", "x": 0, "y": 0 },
+          { "id": "4", "x": 0, "y": 0 },
+          { "id": "5", "x": 0, "y": 0 },
+          { "id": "6", "x": 0, "y": 0 },
+          { "id": "60", "x": 0, "y": 0 },
+          { "id": "7", "x": 0, "y": 0 }
+        ],
+        "relationships": [
+          { "id": "20" },
+          { "id": "21" },
+          { "id": "22" },
+          { "id": "23" },
+          { "id": "24" },
+          { "id": "25" },
+          { "id": "26" },
+          { "id": "27" },
+          { "id": "28" }
+        ],
+        "automaticLayout": {
+          "implementation": "Graphviz",
+          "rankDirection": "TopBottom",
+          "rankSeparation": 300,
+          "nodeSeparation": 300,
+          "edgeSeparation": 0,
+          "applied": false
+        }
+      }
+    ],
+    "containerViews": [
+      {
+        "softwareSystemId": "3",
+        "key": "PrometheusContainers",
+        "title": "Prometheus Containers",
+        "description": "Inside Prometheus — the Chat + Artifact architecture",
+        "elements": [
+          { "id": "1", "x": 0, "y": 0 },
+          { "id": "2", "x": 0, "y": 0 },
+          { "id": "5", "x": 0, "y": 0 },
+          { "id": "6", "x": 0, "y": 0 },
+          { "id": "8", "x": 0, "y": 0 },
+          { "id": "9", "x": 0, "y": 0 },
+          { "id": "10", "x": 0, "y": 0 },
+          { "id": "11", "x": 0, "y": 0 },
+          { "id": "52", "x": 0, "y": 0 }
+        ],
+        "relationships": [
+          { "id": "30" },
+          { "id": "31" },
+          { "id": "32" },
+          { "id": "33" },
+          { "id": "34" },
+          { "id": "36" },
+          { "id": "37" }
+        ],
+        "automaticLayout": {
+          "implementation": "Graphviz",
+          "rankDirection": "TopBottom",
+          "rankSeparation": 300,
+          "nodeSeparation": 300,
+          "applied": false
+        }
+      },
+      {
+        "softwareSystemId": "7",
+        "key": "PrettifyContainers",
+        "title": "Prettify Containers",
+        "description": "Inside Prettify — PLG utility architecture",
+        "elements": [
+          { "id": "1", "x": 0, "y": 0 },
+          { "id": "60", "x": 0, "y": 0 },
+          { "id": "12", "x": 0, "y": 0 },
+          { "id": "13", "x": 0, "y": 0 },
+          { "id": "14", "x": 0, "y": 0 }
+        ],
+        "relationships": [
+          { "id": "35" },
+          { "id": "38" },
+          { "id": "39" }
+        ],
+        "automaticLayout": {
+          "implementation": "Graphviz",
+          "rankDirection": "TopBottom",
+          "rankSeparation": 300,
+          "nodeSeparation": 300,
+          "applied": false
+        }
+      }
+    ],
+    "componentViews": [
+      {
+        "containerId": "9",
+        "key": "CoachComponents",
+        "title": "Coach Engine Components",
+        "description": "State machine + LLM governance internals",
+        "elements": [
+          { "id": "15", "x": 0, "y": 0 },
+          { "id": "16", "x": 0, "y": 0 },
+          { "id": "17", "x": 0, "y": 0 },
+          { "id": "18", "x": 0, "y": 0 }
+        ],
+        "relationships": [
+          { "id": "40" },
+          { "id": "41" },
+          { "id": "42" },
+          { "id": "43" }
+        ],
+        "automaticLayout": {
+          "implementation": "Graphviz",
+          "rankDirection": "TopBottom",
+          "rankSeparation": 300,
+          "nodeSeparation": 300,
+          "applied": false
+        }
+      },
+      {
+        "containerId": "11",
+        "key": "ExportComponents",
+        "title": "Export Engine Components",
+        "description": "Export pipeline with provenance gate",
+        "elements": [
+          { "id": "19", "x": 0, "y": 0 },
+          { "id": "50", "x": 0, "y": 0 },
+          { "id": "51", "x": 0, "y": 0 }
+        ],
+        "relationships": [
+          { "id": "44" },
+          { "id": "45" }
+        ],
+        "automaticLayout": {
+          "implementation": "Graphviz",
+          "rankDirection": "TopBottom",
+          "rankSeparation": 300,
+          "nodeSeparation": 300,
+          "applied": false
+        }
+      }
+    ],
+    "configuration": {
+      "styles": {
+        "elements": [
+          {
+            "tag": "Person",
+            "shape": "Person",
+            "background": "#08427B",
+            "color": "#ffffff"
+          },
+          {
+            "tag": "Software System",
+            "background": "#1168BD",
+            "color": "#ffffff"
+          },
+          {
+            "tag": "External",
+            "background": "#999999",
+            "color": "#ffffff"
+          },
+          {
+            "tag": "Container",
+            "background": "#438DD5",
+            "color": "#ffffff"
+          },
+          {
+            "tag": "Component",
+            "background": "#85BBF0",
+            "color": "#000000"
+          },
+          {
+            "tag": "WebApp",
+            "shape": "WebBrowser"
+          }
+        ],
+        "relationships": []
+      }
+    }
+  }
+}

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+  viewBox="-120 -120 1240 1560"
+  preserveAspectRatio="xMidYMid meet"
+  role="img"
+  aria-label="C4 Architecture Diagram"
+  style="width: 100%; height: auto; max-width: 100%;">
+  <style>
+    /* Base styles — text stays readable via viewBox scaling */
+    svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .c4-name { font-weight: 600; }
+    .c4-desc { opacity: 0.9; }
+    .c4-tech { opacity: 0.8; font-style: italic; }
+    .c4-rel-label { font-family: inherit; }
+    .c4-element { cursor: default; }
+    .c4-relationship line { transition: stroke-width 0.2s; }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0 0, 12 4, 0 8" fill="#707070" class="c4-arrow" />
+    </marker>
+    <marker id="arrowhead-dashed" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0 0, 12 4, 0 8" fill="#707070" class="c4-arrow" />
+    </marker>
+  </defs>
+  <g class="c4-lines"><line x1="140" y1="200" x2="140" y2="280" stroke="#707070" stroke-width="2"  marker-end="url(#arrowhead)" class="c4-rel-line" data-id="30" />
+  <line x1="140" y1="480" x2="140" y2="560" stroke="#707070" stroke-width="2"  marker-end="url(#arrowhead)" class="c4-rel-line" data-id="31" />
+  <line x1="268.57142857142856" y1="480" x2="371.42857142857144" y2="560" stroke="#707070" stroke-width="2"  marker-end="url(#arrowhead)" class="c4-rel-line" data-id="32" />
+  <line x1="140" y1="760" x2="140" y2="840" stroke="#707070" stroke-width="2"  marker-end="url(#arrowhead)" class="c4-rel-line" data-id="33" />
+  <line x1="268.57142857142856" y1="760" x2="371.42857142857144" y2="840" stroke="#707070" stroke-width="2"  marker-end="url(#arrowhead)" class="c4-rel-line" data-id="34" />
+  <line x1="628.5714285714286" y1="760" x2="731.4285714285714" y2="840" stroke="#707070" stroke-width="2"  marker-end="url(#arrowhead)" class="c4-rel-line" data-id="36" />
+  <line x1="720" y1="994.4444444444445" x2="280" y2="1165.5555555555557" stroke="#707070" stroke-width="2"  marker-end="url(#arrowhead)" class="c4-rel-line" data-id="37" /></g>
+  <g class="c4-element c4-person" data-id="1">
+    <circle cx="140" cy="36" r="28" fill="#08427B" />
+    <rect x="0" y="72" width="280" height="124" rx="6" fill="#08427B" />
+    <text x="140" y="96" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff" class="c4-name">Job Seeker</text>
+    <text x="140" y="122" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">Has career experience, needs a</text>
+    <text x="140" y="138" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">job-targeted resume</text>
+    
+  </g>
+  <g class="c4-element c4-person" data-id="2">
+    <circle cx="140" cy="1156" r="28" fill="#08427B" />
+    <rect x="0" y="1192" width="280" height="124" rx="6" fill="#08427B" />
+    <text x="140" y="1216" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff" class="c4-name">Recruiter / ATS</text>
+    <text x="140" y="1242" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">Receives exported resume artifacts</text>
+    
+  </g>
+  <g class="c4-element c4-box" data-id="5">
+    <rect x="0" y="840" width="280" height="200" rx="10" fill="#999999" />
+    <text x="140" y="874" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff" class="c4-name">LLM Providers</text>
+    <text x="140" y="902" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">Anthropic Claude</text>
+    <text x="140" y="918" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">(Haiku/Sonnet/Opus), Google Gemini</text>
+    
+  </g>
+  <g class="c4-element c4-box" data-id="6">
+    <rect x="360" y="840" width="280" height="200" rx="10" fill="#999999" />
+    <text x="500" y="874" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff" class="c4-name">Supabase</text>
+    <text x="500" y="902" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">Auth + PostgreSQL career data store</text>
+    
+  </g>
+  <g class="c4-element c4-webbrowser" data-id="8">
+    <rect x="0" y="280" width="280" height="200" rx="8" fill="#438DD5" />
+    <rect x="0" y="280" width="280" height="30" rx="8" fill="#438DD5" opacity="0.7" />
+    <circle cx="16" cy="295" r="5" fill="#ffffff" opacity="0.5" />
+    <circle cx="32" cy="295" r="5" fill="#ffffff" opacity="0.5" />
+    <circle cx="48" cy="295" r="5" fill="#ffffff" opacity="0.5" />
+    <rect x="64" y="288" width="200" height="14" rx="4" fill="#ffffff" opacity="0.2" />
+    <text x="140" y="338" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff" class="c4-name">Web Application</text>
+    <text x="140" y="366" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">Astro 5 SSG + React 19 interactive</text>
+    <text x="140" y="382" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">islands</text>
+    <text x="140" y="468" text-anchor="middle" font-size="12" fill="#ffffff" class="c4-tech" font-style="italic">[Cloudflare Pages]</text>
+  </g>
+  <g class="c4-element c4-box" data-id="9">
+    <rect x="0" y="560" width="280" height="200" rx="10" fill="#438DD5" />
+    <text x="140" y="594" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff" class="c4-name">AI Coach Engine</text>
+    <text x="140" y="622" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">Multi-phase state machine — bounded</text>
+    <text x="140" y="638" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">LLM goals per phase</text>
+    <text x="140" y="746" text-anchor="middle" font-size="12" fill="#ffffff" class="c4-tech" font-style="italic">[Cloudflare Worker]</text>
+  </g>
+  <g class="c4-element c4-webbrowser" data-id="10">
+    <rect x="360" y="560" width="280" height="200" rx="8" fill="#438DD5" />
+    <rect x="360" y="560" width="280" height="30" rx="8" fill="#438DD5" opacity="0.7" />
+    <circle cx="376" cy="575" r="5" fill="#ffffff" opacity="0.5" />
+    <circle cx="392" cy="575" r="5" fill="#ffffff" opacity="0.5" />
+    <circle cx="408" cy="575" r="5" fill="#ffffff" opacity="0.5" />
+    <rect x="424" y="568" width="200" height="14" rx="4" fill="#ffffff" opacity="0.2" />
+    <text x="500" y="618" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff" class="c4-name">Document Editor</text>
+    <text x="500" y="646" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">TipTap rich text with provenance</text>
+    <text x="500" y="662" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">indicators and theme rendering</text>
+    <text x="500" y="748" text-anchor="middle" font-size="12" fill="#ffffff" class="c4-tech" font-style="italic">[Browser (React)]</text>
+  </g>
+  <g class="c4-element c4-box" data-id="11">
+    <rect x="720" y="840" width="280" height="200" rx="10" fill="#438DD5" />
+    <text x="860" y="874" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff" class="c4-name">Export Engine</text>
+    <text x="860" y="902" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">DOCX generation + PDF rendering +</text>
+    <text x="860" y="918" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">theme system</text>
+    <text x="860" y="1026" text-anchor="middle" font-size="12" fill="#ffffff" class="c4-tech" font-style="italic">[Browser + CF Worker]</text>
+  </g>
+  <g class="c4-element c4-box" data-id="52">
+    <rect x="360" y="0" width="280" height="200" rx="10" fill="#438DD5" />
+    <text x="500" y="34" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff" class="c4-name">Feature Flag System</text>
+    <text x="500" y="62" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">V2_PHASES, ONBOARDING_PHASE,</text>
+    <text x="500" y="78" text-anchor="middle" font-size="13" fill="#ffffff" class="c4-desc">COVER_LETTER — phased rollout</text>
+    <text x="500" y="186" text-anchor="middle" font-size="12" fill="#ffffff" class="c4-tech" font-style="italic">[wrangler.toml env vars]</text>
+  </g>
+  <g class="c4-labels"><g class="c4-rel-label-group" data-id="30">
+    <rect x="-20" y="227.5" width="320" height="25" rx="4" fill="white" class="c4-rel-label-bg" />
+    <text x="140" y="242.5" text-anchor="middle" font-size="12" fill="#333" class="c4-rel-label">Interacts via Chat + Artifact split view</text>
+  </g>
+  <g class="c4-rel-label-group" data-id="31">
+    <rect x="-1.25" y="507.5" width="282.5" height="25" rx="4" fill="white" class="c4-rel-label-bg" />
+    <text x="140" y="522.5" text-anchor="middle" font-size="12" fill="#333" class="c4-rel-label">Sends user messages + phase context</text>
+  </g>
+  <g class="c4-rel-label-group" data-id="32">
+    <rect x="126.25" y="507.5" width="387.5" height="25" rx="4" fill="white" class="c4-rel-label-bg" />
+    <text x="320" y="522.5" text-anchor="middle" font-size="12" fill="#333" class="c4-rel-label">Renders AI-drafted resume with provenance markers</text>
+  </g>
+  <g class="c4-rel-label-group" data-id="33">
+    <rect x="-20" y="787.5" width="320" height="25" rx="4" fill="white" class="c4-rel-label-bg" />
+    <text x="140" y="802.5" text-anchor="middle" font-size="12" fill="#333" class="c4-rel-label">LLM calls scoped by phase + model router</text>
+  </g>
+  <g class="c4-rel-label-group" data-id="34">
+    <rect x="122.5" y="787.5" width="395" height="25" rx="4" fill="white" class="c4-rel-label-bg" />
+    <text x="320" y="802.5" text-anchor="middle" font-size="12" fill="#333" class="c4-rel-label">Reads/writes career data + contribution provenance</text>
+  </g>
+  <g class="c4-rel-label-group" data-id="36">
+    <rect x="553.75" y="787.5" width="252.5" height="25" rx="4" fill="white" class="c4-rel-label-bg" />
+    <text x="680" y="802.5" text-anchor="middle" font-size="12" fill="#333" class="c4-rel-label">User triggers export (PDF/DOCX)</text>
+  </g>
+  <g class="c4-rel-label-group" data-id="37">
+    <rect x="362.5" y="1067.5" width="275" height="25" rx="4" fill="white" class="c4-rel-label-bg" />
+    <text x="500" y="1082.5" text-anchor="middle" font-size="12" fill="#333" class="c4-rel-label">Delivers formatted resume artifact</text>
+  </g></g>
+</svg>

@@ -1,0 +1,31 @@
+{
+  "name": "responsive-c4-renderer",
+  "version": "0.1.0",
+  "description": "Zero-dependency CLI that renders Structurizr workspace.json into responsive, mobile-friendly C4 SVGs",
+  "type": "module",
+  "bin": {
+    "responsive-c4": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "tsc --watch",
+    "start": "node dist/cli.js"
+  },
+  "keywords": [
+    "c4",
+    "structurizr",
+    "svg",
+    "architecture",
+    "responsive",
+    "diagramming"
+  ],
+  "author": "Dean Keesey",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
