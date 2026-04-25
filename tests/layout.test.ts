@@ -97,16 +97,16 @@ describe('computeBoundingBox', () => {
     expect(bbox.height).toBe(200);
   });
 
-  it('uses generous default padding for label overflow', () => {
+  it('uses default padding for layout', () => {
     const layouts = new Map();
     layouts.set('a', { id: 'a', x: 0, y: 0, width: 280, height: 200 });
 
     const bbox = computeBoundingBox(layouts);
-    // Default padding is 120 to accommodate relationship labels
-    expect(bbox.x).toBe(-120);
-    expect(bbox.y).toBe(-120);
-    expect(bbox.width).toBe(520);
-    expect(bbox.height).toBe(440);
+    // Default padding is 40
+    expect(bbox.x).toBe(-40);
+    expect(bbox.y).toBe(-40);
+    expect(bbox.width).toBe(360);
+    expect(bbox.height).toBe(280);
   });
 });
 
