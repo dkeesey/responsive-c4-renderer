@@ -113,7 +113,7 @@ async function cmdServe(file: string, opts: CliOptions): Promise<void> {
           .map((v) => `<li><a href="/view/${v.key}">${v.key}</a> — ${v.title} (${v.type})</li>`)
           .join('\n');
 
-        res.writeHead(200, { 'Content-Type': 'text/html' });
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
         res.end(`<!DOCTYPE html>
 <html><head><title>responsive-c4</title>
 <style>body{font-family:system-ui;max-width:800px;margin:2em auto;padding:0 1em}
@@ -123,18 +123,24 @@ a{color:#1168BD}li{margin:0.5em 0}</style></head>
         return;
       }
 
-      const viewMatch = req.url?.match(/^\/view\/(.+)$/);
+      const viewMatch = req.url?.match(/^\/view\/([^?]+)(\?.*)?$/);
       if (viewMatch) {
         const viewKey = decodeURIComponent(viewMatch[1]);
-        const result = renderView(parsed, viewKey);
-        res.writeHead(200, { 'Content-Type': 'text/html' });
+        const urlParams = new URLSearchParams(viewMatch[2] ?? '');
+        const maxCols = urlParams.get('cols') ? parseInt(urlParams.get('cols')!, 10) : undefined;
+        const result = renderView(parsed, viewKey, { maxColumns: maxCols });
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
         res.end(`<!DOCTYPE html>
 <html><head><title>${result.title}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>body{margin:0;padding:1em;font-family:system-ui;background:#f5f5f5}
-h1{font-size:1.2em;color:#333}
-.diagram{background:white;border-radius:8px;padding:1em;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
-svg{width:100%;height:auto}</style></head>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:0.5em;font-family:system-ui;background:#f5f5f5}
+h1{font-size:1.2em;color:#333;margin:0.5em 0 0.25em}
+p{margin:0.25em 0}
+.diagram{background:white;border-radius:8px;padding:0.5em;box-shadow:0 2px 8px rgba(0,0,0,0.1);overflow:visible}
+.diagram svg{display:block;width:100%;height:auto}
+</style></head>
 <body><h1>${result.title}</h1><p>${result.description}</p>
 <div class="diagram">${result.svg}</div>
 <p><a href="/">← Back to index</a></p></body></html>`);

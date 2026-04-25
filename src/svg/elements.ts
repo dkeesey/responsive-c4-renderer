@@ -78,25 +78,43 @@ export function renderPerson(
   style: ElementStyle
 ): string {
   const cx = box.x + box.width / 2;
-  const headR = box.width * 0.1;
-  const headY = box.y + headR + 8;
-  const bodyTop = headY + headR + 8;
-  const bodyHeight = box.height - (bodyTop - box.y) - 4;
-
   const bg = style.background ?? '#08427B';
   const fg = style.color ?? '#ffffff';
+
+  // Human figure proportions
+  const headR = 16;
+  const headCY = box.y + headR + 4;
+  const shoulderY = headCY + headR + 2;
+  const torsoW = 40;
+  const torsoH = 28;
+  const armW = 14;
+  const hipY = shoulderY + torsoH;
+  const legH = 20;
+  const legW = 12;
+  const figureBottom = hipY + legH;
+
+  // Card starts below figure
+  const cardTop = figureBottom + 6;
+  const cardHeight = box.height - (cardTop - box.y) - 4;
 
   const nameLines = wrapText(el.name, Math.floor(box.width / 12));
   const descLines = el.description ? wrapText(el.description, Math.floor(box.width / 8)) : [];
   const techLabel = el.technology ? `[${el.technology}]` : '';
 
   const nameBlockH = nameLines.length * FONT.nameLineHeight;
-  const descStartY = bodyTop + 24 + nameBlockH + 4;
+  const descStartY = cardTop + 24 + nameBlockH + 4;
 
   return `<g class="c4-element c4-person" data-id="${el.id}">
-    <circle cx="${cx}" cy="${headY}" r="${headR}" fill="${bg}" />
-    <rect x="${box.x}" y="${bodyTop}" width="${box.width}" height="${bodyHeight}" rx="6" fill="${bg}" />
-    ${renderTextBlock(nameLines, cx, bodyTop + 24, FONT.nameLineHeight, FONT.name, fg, 'c4-name', '600')}
+    <!-- Human figure -->
+    <circle cx="${cx}" cy="${headCY}" r="${headR}" fill="${bg}" />
+    <rect x="${cx - torsoW / 2}" y="${shoulderY}" width="${torsoW}" height="${torsoH}" rx="4" fill="${bg}" />
+    <rect x="${cx - torsoW / 2 - armW}" y="${shoulderY}" width="${armW}" height="${torsoH - 4}" rx="4" fill="${bg}" />
+    <rect x="${cx + torsoW / 2}" y="${shoulderY}" width="${armW}" height="${torsoH - 4}" rx="4" fill="${bg}" />
+    <rect x="${cx - torsoW / 4 - legW / 2}" y="${hipY}" width="${legW}" height="${legH}" rx="4" fill="${bg}" />
+    <rect x="${cx + torsoW / 4 - legW / 2}" y="${hipY}" width="${legW}" height="${legH}" rx="4" fill="${bg}" />
+    <!-- Info card -->
+    <rect x="${box.x}" y="${cardTop}" width="${box.width}" height="${cardHeight}" rx="6" fill="${bg}" />
+    ${renderTextBlock(nameLines, cx, cardTop + 24, FONT.nameLineHeight, FONT.name, fg, 'c4-name', '600')}
     ${descLines.length > 0 ? renderTextBlock(descLines, cx, descStartY, FONT.descLineHeight, FONT.desc, fg, 'c4-desc') : ''}
     ${techLabel ? `<text x="${cx}" y="${box.y + box.height - 12}" text-anchor="middle" font-size="${FONT.tech}" fill="${fg}" class="c4-tech" font-style="italic">${escapeXml(techLabel)}</text>` : ''}
   </g>`;

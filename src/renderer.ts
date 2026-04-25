@@ -11,8 +11,9 @@ import type {
   RenderedView,
 } from './types.js';
 import type { ParsedWorkspace } from './parser.js';
+import type { RankBand } from './layout.js';
 import { getViewElementIds, getViewRelationshipIds } from './parser.js';
-import { computeLayout, computeBoundingBox, layoutOptionsFromView } from './layout.js';
+import { computeResponsiveLayout, computeBoundingBox, layoutOptionsFromView } from './layout.js';
 import { resolveElementStyle, resolveRelationshipStyle } from './svg/styles.js';
 import { renderElement } from './svg/elements.js';
 import { renderRelationshipLine, renderRelationshipLabel, renderArrowDefs } from './svg/relationships.js';
@@ -24,6 +25,29 @@ export interface RenderOptions extends ResponsiveOptions {
   nodeWidth?: number;
   /** Override node height */
   nodeHeight?: number;
+  /** Max columns per rank row (for narrow viewports) */
+  maxColumns?: number;
+}
+
+/** Band background colors — subtle alternating fills */
+const BAND_COLORS = [
+  'rgba(0, 0, 0, 0.02)',  // barely visible light
+  'rgba(0, 0, 0, 0.05)',  // slightly darker
+];
+
+/**
+ * Render band backgrounds as full-width rectangles behind each rank.
+ */
+function renderBands(bands: RankBand[], totalWidth: number, padding: number): string {
+  if (bands.length <= 1) return '';
+
+  return bands
+    .map((band, i) => {
+      const fill = BAND_COLORS[i % BAND_COLORS.length];
+      const bandPadding = 30;
+      return `<rect x="${-padding + 4}" y="${band.y - bandPadding}" width="${totalWidth + padding * 2 - 8}" height="${band.height + bandPadding * 2}" rx="8" fill="${fill}" stroke="#e0e0e0" stroke-width="1" class="c4-band" />`;
+    })
+    .join('\n  ');
 }
 
 /**
@@ -64,12 +88,19 @@ export function renderView(
 
   // Compute layout
   let layouts: Map<string, { id: string; x: number; y: number; width: number; height: number }>;
+  let bands: RankBand[] = [];
+  let totalWidth = 800;
 
   if (needsLayout) {
     const layoutOpts = layoutOptionsFromView(view.automaticLayout);
     if (options.nodeWidth) layoutOpts.nodeWidth = options.nodeWidth;
     if (options.nodeHeight) layoutOpts.nodeHeight = options.nodeHeight;
-    layouts = computeLayout(viewElementIds, elements, relationships, layoutOpts);
+    if (options.maxColumns) layoutOpts.maxColumns = options.maxColumns;
+
+    const result = computeResponsiveLayout(viewElementIds, elements, relationships, layoutOpts);
+    layouts = result.boxes;
+    bands = result.bands;
+    totalWidth = result.totalWidth;
   } else {
     // Use existing positions from the view
     const nodeWidth = options.nodeWidth ?? 240;
@@ -127,9 +158,14 @@ export function renderView(
 
   // Compute bounding box
   const bbox = computeBoundingBox(layouts);
+  const padding = 40;
 
-  // Assemble SVG: lines → elements → labels (labels always on top)
+  // Render band backgrounds
+  const bandsSvg = renderBands(bands, totalWidth, padding);
+
+  // Assemble SVG: bands → lines → elements → labels (labels always on top)
   const content = `${renderArrowDefs()}
+  <g class="c4-bands">${bandsSvg}</g>
   <g class="c4-lines">${linesSvg}</g>
   ${elementsSvg}
   <g class="c4-labels">${labelsSvg}</g>`;
